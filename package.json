@@ -1,0 +1,7 @@
+{
+  "name": "smart-soil-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA dashboard SMART SOIL MONITOR (ESP32, MQ-135, Soil Moisture) via Blynk IoT dan Vercel Functions",
+  "license": "MIT"
+}
