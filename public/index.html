@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SMART SOIL MONITOR</title>
+  <meta name="description" content="Dashboard pemantauan kelembapan tanah (Soil Moisture) dan kualitas udara (MQ-135) dari ESP32 melalui Blynk IoT.">
+  <meta name="claude:search" content="Dashboard PWA untuk memantau sensor tanah dan udara dari ESP32 lewat Blynk IoT. Menampilkan kelembapan tanah, nilai MQ-135, status ESP32, dan grafik yang diperbarui tiap 10 detik. Mirip aplikasi smart farming atau greenhouse monitor.">
+  <meta name="theme-color" content="#14110d">
+  <meta name="application-name" content="Soil Monitor">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Soil Monitor">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" class="bm-bg"/>
+          <path d="M9 36c4-5 9-7 15-7s11 2 15 7c0 3-5 5-15 5S9 39 9 36z" class="bm-soil"/>
+          <path d="M24 30V19" class="bm-stem"/>
+          <path d="M24 22c0-6-4-9-10-9 0 6 3 10 10 9z" class="bm-leaf1"/>
+          <path d="M24 19c0-6 4-9 10-10 0 7-3 11-10 10z" class="bm-leaf2"/>
+        </svg>
+        <div class="brand-text">
+          <h1>SMART SOIL MONITOR</h1>
+          <p>Tanah dan udara, langsung dari ESP32</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnInstall" class="btn btn-ghost" hidden type="button">Pasang aplikasi</button>
+        <button id="btnTheme" class="icon-btn" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5z"/></svg>
+        </button>
+        <button id="btnRefresh" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" id="refreshBar" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main class="wrap">
+    <div id="alerts" role="status" aria-live="polite"></div>
+
+    <section class="statusband" aria-label="Status sistem">
+      <div class="cell lv-idle" id="espCell">
+        <span class="cell-label">Status ESP32</span>
+        <span class="cell-main"><i class="dot"></i><b id="espLabel">Memuat</b></span>
+        <span class="cell-sub" id="espSub">Menghubungi Blynk</span>
+      </div>
+      <div class="cell">
+        <span class="cell-label">Pembaruan terakhir</span>
+        <span class="cell-main"><b id="lastTime" class="num">--:--:--</b></span>
+        <span class="cell-sub" id="lastSub">Belum ada data</span>
+      </div>
+      <div class="cell lv-idle" id="linkCell">
+        <span class="cell-label">Koneksi Blynk</span>
+        <span class="cell-main"><i class="dot"></i><b id="linkLabel">Memuat</b></span>
+        <span class="cell-sub" id="linkSub">Diperbarui otomatis tiap 10 detik</span>
+      </div>
+    </section>
+
+    <section class="sensors" id="sensorGrid" aria-label="Nilai sensor">
+      <article class="sensor skeleton" aria-hidden="true"></article>
+      <article class="sensor skeleton" aria-hidden="true"></article>
+    </section>
+
+    <section class="charts" aria-labelledby="chartsTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="chartsTitle">Grafik perubahan data</h2>
+          <p class="muted" id="histNote">Riwayat disimpan di perangkat ini selama dashboard terbuka.</p>
+        </div>
+        <div class="tabs" role="group" aria-label="Rentang waktu grafik">
+          <button type="button" data-range="900000">15 menit</button>
+          <button type="button" data-range="3600000" class="on">1 jam</button>
+          <button type="button" data-range="21600000">6 jam</button>
+        </div>
+      </div>
+      <div class="chart-grid" id="chartGrid"></div>
+    </section>
+
+    <section class="guide" aria-labelledby="guideTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="guideTitle">Cara membaca hasil</h2>
+          <p class="muted">Batas nilai dapat diubah di berkas config.js.</p>
+        </div>
+      </div>
+      <div class="guide-grid" id="guideGrid"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="iosHint" hidden>Di iPhone: ketuk tombol Bagikan lalu pilih Tambah ke Layar Utama untuk memasang aplikasi ini.</p>
+    <p class="muted">SMART SOIL MONITOR bekerja dengan Blynk IoT. Auth Token disimpan aman di server dan tidak pernah dikirim ke browser.</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offline - SMART SOIL MONITOR</title>
+  <meta name="theme-color" content="#14110d">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: dark light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: #14110d; color: #ece8dc;
+    }
+    main { max-width: 420px; text-align: center; }
+    .ico { width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 24px; background: #211d16; display: grid; place-items: center; }
+    .ico svg { width: 42px; height: 42px; fill: none; stroke: #6cc3dc; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    h1 { font: 600 26px/1.25 ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif; margin: 0 0 10px; }
+    p { color: #a49c8a; line-height: 1.6; margin: 0 0 22px; }
+    a {
+      display: inline-block; padding: 12px 22px; border-radius: 999px; background: #6cc3dc; color: #0b2530;
+      font-weight: 600; text-decoration: none;
+    }
+    @media (prefers-color-scheme: light) {
+      body { background: #e8ede2; color: #16261b; }
+      .ico { background: #f7f9f3; } .ico svg { stroke: #1c6e8c; } p { color: #5d6b5f; }
+      a { background: #1c6e8c; color: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="ico">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg>
+    </div>
+    <h1>Anda sedang offline</h1>
+    <p>Dashboard butuh koneksi internet untuk membaca data sensor dari Blynk. Periksa Wi-Fi atau data seluler Anda, lalu coba lagi. Halaman ini akan dimuat ulang otomatis begitu koneksi kembali.</p>
+    <a href="/">Coba lagi</a>
+  </main>
+  <script src="/js/offline.js"></script>
+</body>
+</html>
